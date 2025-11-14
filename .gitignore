@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+venv/
+.env/
+
+# TensorFlow / Keras
+*.h5
+*.hdf5
+models/
+logs/
+
+# Dataset (optional)
+dataset/train_images/
+dataset/test_images/
+dataset/val_images/
+
+# OS
+.DS_Store

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Retinal Scan Health Predictor</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>👁️ AI Retinal Scan Health Predictor</h1>
+            <p class="subtitle">Upload a retinal image to detect potential eye diseases using AI</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-card">
+                    <h2>Upload Retinal Scan</h2>
+                    <div class="upload-area" id="uploadArea">
+                        <svg class="upload-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p class="upload-text">Click to upload or drag and drop</p>
+                        <p class="upload-subtext">PNG, JPG or JPEG (max 16MB)</p>
+                        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/jpg" hidden>
+                    </div>
+                    
+                    <!-- Preview -->
+                    <div class="preview-container" id="previewContainer" style="display: none;">
+                        <img id="imagePreview" alt="Preview">
+                        <button class="btn-remove" id="removeBtn">Remove Image</button>
+                    </div>
+                    
+                    <button class="btn-primary" id="analyzeBtn" disabled>
+                        <span id="btnText">Analyze Retinal Scan</span>
+                        <span id="btnLoader" class="loader" style="display: none;"></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-card">
+                    <h2>Analysis Results</h2>
+                    
+                    <div class="result-grid">
+                        <!-- Prediction Result -->
+                        <div class="result-item">
+                            <h3>Diagnosis</h3>
+                            <div class="diagnosis-badge" id="diagnosisBadge">
+                                <span id="diagnosisText">-</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Confidence Score -->
+                        <div class="result-item">
+                            <h3>Confidence Score</h3>
+                            <div class="confidence-meter">
+                                <div class="confidence-bar" id="confidenceBar"></div>
+                                <span class="confidence-text" id="confidenceText">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Heatmap Visualization -->
+                    <div class="heatmap-section">
+                        <h3>AI Focus Areas (Grad-CAM Heatmap)</h3>
+                        <p class="heatmap-description">Red/orange areas indicate regions that influenced the AI's decision</p>
+                        <div class="heatmap-container">
+                            <img id="heatmapImage" alt="Grad-CAM Heatmap">
+                        </div>
+                    </div>
+                    
+                    <button class="btn-secondary" id="analyzeAnotherBtn">Analyze Another Scan</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Built with TensorFlow, Flask, and ❤️ for early disease detection</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
